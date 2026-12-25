@@ -1,0 +1,90 @@
+/* OmniControl AI · welcome tour */
+main{position:relative;min-height:100vh}
+.step{position:absolute;inset:0;display:grid;place-items:center;padding:92px clamp(16px,4vw,48px) 36px;opacity:0;pointer-events:none;transform:translateY(28px) scale(.985);transition:opacity .5s var(--ease2),transform .6s var(--ease2);overflow:auto}
+.step.on{opacity:1;pointer-events:auto;transform:none}
+.step>*{margin:auto}
+.hero{text-align:center;max-width:760px}
+.hero .eyebrow .hi{display:inline-block;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 80%}
+.trust{list-style:none;margin:30px 0 0;padding:0;display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;color:var(--ink3);font-size:14.5px;font-weight:650}
+
+/* mascot with orbiting gestures */
+.mascot{position:relative;width:200px;height:200px;margin:0 auto 40px}
+.mascot img{position:absolute;inset:34px;width:132px;height:132px;border-radius:34px;box-shadow:0 24px 60px -12px rgba(139,92,246,.9),0 0 0 1px rgba(255,255,255,.18);animation:float 4.2s ease-in-out infinite}
+.halo{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.55),rgba(45,212,191,.16) 50%,transparent 70%);animation:pulse 3.6s ease-in-out infinite}
+.orbit{position:absolute;inset:0;animation:spin 22s linear infinite}
+.orbit span{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;display:grid;place-items:center;font-size:25px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(8px);transform:rotate(var(--a)) translateY(-104px) rotate(calc(-1*var(--a)));animation:counter 22s linear infinite}
+.spark{position:absolute;font-size:22px;animation:twinkle 2.6s ease-in-out infinite}
+.s1{left:-18px;top:30px}.s2{right:-10px;top:8px;animation-delay:.8s}.s3{right:4px;bottom:6px;animation-delay:1.5s;font-size:18px}
+@keyframes counter{to{transform:rotate(calc(var(--a) + 0deg)) translateY(-104px) rotate(calc(-1*var(--a) - 360deg))}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+
+/* panels */
+.panel{width:min(620px,100%);padding:clamp(24px,4vw,44px);text-align:center}
+.lens{position:relative;width:104px;height:104px;margin:30px auto 24px;display:grid;place-items:center}
+.lens i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(45,212,191,.55);animation:ping 2.6s ease-out infinite}
+.lens i:nth-child(2){animation-delay:1.3s}
+.lens .core{position:relative;width:84px;height:84px;display:grid;place-items:center;font-size:40px;border-radius:50%;background:linear-gradient(145deg,#2dd4bf,#7c3aed);box-shadow:0 14px 36px -8px rgba(45,212,191,.7)}
+@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.privacy{margin:22px auto 26px;padding:14px 18px;border-radius:18px;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.28);color:var(--ink2);font-size:15px;text-align:left}
+.privacy b{color:var(--teal)}
+.state{min-height:28px;margin-top:18px;color:var(--ink2);font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px}
+.state .spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--teal);animation:spin .8s linear infinite}
+.state.ok{color:var(--green)}
+.deny{margin-top:16px;padding:16px 18px;border-radius:18px;background:rgba(255,111,181,.1);border:1px solid rgba(255,111,181,.35);text-align:left;font-size:15px;color:var(--ink2)}
+.deny b{color:#ffb3d6}
+.deny ol{margin:8px 0 0;padding-left:20px}
+
+/* show me gestures */
+.show-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;width:min(1080px,100%)}
+.show-left{text-align:left}
+.sub.left{margin-left:0;margin-bottom:28px}
+.show-right .cam{box-shadow:0 30px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(139,92,246,.35),0 0 60px -10px rgba(139,92,246,.45)}
+.cap{margin-top:18px;min-height:78px}
+.cap h3{font-size:26px;letter-spacing:-.01em;animation:fadeup .5s var(--ease2) both}
+.cap p{margin:4px 0 0;color:var(--ink2);font-size:17px;animation:fadeup .5s .06s var(--ease2) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.rprog{display:flex;gap:8px;margin:14px 0 18px}
+.rprog i{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.rprog i b{position:absolute;inset:0;background:linear-gradient(90deg,var(--teal),var(--purple));transform:scaleX(0);transform-origin:left}
+.rprog i.done b{transform:scaleX(1)}
+.rprog i.now b{animation:fillbar var(--dur,2.4s) linear forwards}
+@keyframes fillbar{to{transform:scaleX(1)}}
+.reel-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* the 20-second challenge */
+.arena{width:min(1040px,100%)}
+.arena-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.timer{position:relative;width:72px;height:72px}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:6}
+.timer .tr{stroke:rgba(255,255,255,.12)}
+.timer .tp{stroke:url(#tg);stroke:var(--teal);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .3s}
+.timer.low .tp{stroke:var(--orange)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:850;font-variant-numeric:tabular-nums}
+.pips{display:flex;gap:12px}
+.pip{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--glass);border:2px solid var(--line);transition:all .4s var(--ease)}
+.pip.now{border-color:var(--teal);box-shadow:0 0 0 6px rgba(45,212,191,.16),0 0 26px rgba(45,212,191,.4);transform:scale(1.1)}
+.pip.ok{background:linear-gradient(135deg,#14b8a6,#34d399);border-color:transparent;color:#04231f;font-weight:900}
+.pip.skip{opacity:.5;filter:grayscale(1)}
+.arena-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:clamp(16px,3vw,32px);align-items:stretch}
+.camwrap{position:relative}
+.coach{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.prompt{padding:26px 24px;text-align:center}
+.prompt small{display:block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--teal)}
+.prompt .pe{font-size:78px;line-height:1.1;margin:10px 0 4px;animation:bobx 2.6s ease-in-out infinite}
+.prompt p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.bar{height:8px;margin-top:18px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width .1s}
+.win{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
+.win div{padding:14px 28px;border-radius:99px;background:linear-gradient(135deg,#14b8a6,#34d399);color:#04231f;font-weight:900;font-size:28px;box-shadow:0 20px 50px -10px rgba(52,211,153,.8);animation:winin 1s var(--ease) both}
+.win small{display:block;font-size:14px;font-weight:800;opacity:.75;text-align:center}
+@keyframes winin{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.12);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-30px);opacity:0}}
+.count{font-size:120px;font-weight:900;animation:countin .9s var(--ease) both;text-shadow:0 10px 40px rgba(139,92,246,.8)}
+@keyframes countin{from{transform:scale(2.4);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:.2}}
+
+@media (max-width:900px){
+  .show-grid,.arena-main{grid-template-columns:1fr}
+  .show-left{text-align:center}.sub.left{margin-left:auto;margin-right:auto}.reel-actions{justify-content:center}
+  .orbit span{transform:rotate(var(--a)) translateY(-92px) rotate(calc(-1*var(--a)))}
+}
+@media (max-height:760px){.mascot{transform:scale(.8);margin-bottom:0}.trophy{transform:scale(.8)}.hero .trust{margin-top:18px}}

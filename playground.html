@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gesture Playground · OmniControl AI</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="demos.css">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body data-local data-mode="journey">
+<div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><span>Gesture Playground</span></div>
+  <div class="tabs" role="tablist" aria-label="Game mode">
+    <button class="tab on" role="tab" aria-selected="true" data-mode="journey">🗺️ Journey</button>
+    <button class="tab" role="tab" aria-selected="false" data-mode="free">🎯 Free play</button>
+    <button class="tab" role="tab" aria-selected="false" data-mode="speed">⚡ Speed round</button>
+  </div>
+  <div class="hstats">
+    <span class="chip" title="Score">⭐ <b id="hs-score">0</b></span>
+    <span class="chip" title="Streak">🔥 <b id="hs-streak">0</b></span>
+    <span class="chip" title="Average accuracy">🎯 <b id="hs-acc">–</b></span>
+    <button class="btn small" id="mute" aria-label="Sound on" title="Sound">🔊</button>
+    <a class="btn small" href="welcome.html">Tour</a>
+  </div>
+</header>
+
+<main class="pg">
+  <section class="stage card" id="stage">
+    <div class="stage-cam" id="stage-cam"></div>
+    <div class="stage-side">
+      <p class="eyebrow" id="ch-eyebrow">World 1 · Cursor</p>
+      <h1 class="ask" id="ch-say" aria-live="polite">Make a <span class="big">☝️</span></h1>
+      <p class="sub2" id="ch-hint">Only your index finger up. Fold the other three.</p>
+      <div class="orbrow">
+        <div class="orb" id="orb"><span class="em" id="orb-em">☝️</span><i class="pct" id="orb-pct">0%</i></div>
+        <div class="livetip" id="livetip"><small>Live match</small><span id="livetip-t">Show me your hand 👋</span></div>
+      </div>
+      <div class="demo mini" id="minidemo" data-a="point" hidden></div>
+      <div class="say"><img src="icon.png" alt=""><span id="say">Let's warm up. Show me your hand!</span></div>
+      <div class="actions"><button class="btn small" id="hintbtn">💡 Show me how</button><button class="btn small" id="skipbtn">Skip →</button></div>
+    </div>
+    <div class="enable" id="enable">
+      <div class="enable-card card">
+        <div class="lens"><i></i><i></i><div class="core">📷</div></div>
+        <h2>Turn on your camera</h2>
+        <p class="sub">Hand tracking runs privately on this computer. Nothing is recorded or uploaded.</p>
+        <button class="btn primary big glow" id="enable-btn">Turn on camera</button>
+        <div class="state" id="enable-state" role="status"></div>
+        <div class="deny" id="deny" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map card" id="map" aria-label="Journey map">
+    <div class="mapscroll" id="mapnodes"></div>
+    <div class="mapfoot"><div class="mbar"><i id="mbar"></i></div><span id="mtext">0 of 17 complete</span></div>
+  </section>
+  <section class="speedinfo card" id="speedinfo" hidden>
+    <div><b>⚡ 60-second speed round</b><span>Make as many gestures as you can. Faster and cleaner means more points, and chains build a combo.</span></div>
+    <div class="best">Best <b id="sp-best">0</b></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="mcard card">
+    <div class="trophy"><div class="rays"></div><img src="icon.png" alt=""><span class="crown" id="m-icon">🏆</span></div>
+    <h1 class="h1 mid" id="m-title">Journey complete!</h1>
+    <p class="sub" id="m-sub"></p>
+    <div class="stats" id="m-stats"></div>
+    <div class="badges" id="m-badges"></div>
+    <div class="cta"><button class="btn primary big" id="m-again">Play again</button><button class="btn big" id="m-other">Try Speed round ⚡</button></div>
+  </div>
+</div>
+
+<video id="cam" autoplay playsinline muted hidden></video>
+<button id="start" hidden></button><span id="status" hidden></span>
+<script src="tracker.js"></script>
+<script src="shared.js"></script>
+<script src="playground.js"></script>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access Studio · OmniControl AI</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body data-local>
+<div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><span>Access Studio</span></div>
+  <nav class="navlinks" aria-label="Pages"><a href="home.html">About</a><a href="playground.html">Playground</a><a href="welcome.html">Tour</a></nav>
+  <span class="saved" id="saved" role="status" aria-live="polite">✓ Saved</span>
+</header>
+
+<main class="st">
+  <section class="intro">
+    <p class="eyebrow">♿ Access Studio</p>
+    <h1 class="h1 mid">Control the web <em>your way.</em></h1>
+    <p class="sub">Hands, head, face or voice. OmniControl AI adapts to you, not the other way around. Everything runs on this computer.</p>
+  </section>
+
+  <section class="modes" id="modes" role="radiogroup" aria-label="How do you want to control?">
+    <button class="mode" role="radio" data-ctrl="hands" aria-checked="false"><span class="me">🖐</span><b>My hands</b><small>Point, pinch and flick. Great with tremor settings.</small></button>
+    <button class="mode" role="radio" data-ctrl="head" aria-checked="false"><span class="me">🙂</span><b>My head</b><small>Turn or tilt your head to point. Blink, wink or raise your brows.</small></button>
+    <button class="mode" role="radio" data-ctrl="nose" aria-checked="false"><span class="me">👃</span><b>My nose</b><small>The tip of your nose is the pointer. Same face gestures.</small></button>
+    <button class="mode" role="radio" data-ctrl="voice" aria-checked="false"><span class="me">🎤</span><b>My voice</b><small>Speak commands. Camera gestures stay off.</small></button>
+    <button class="mode" role="radio" data-ctrl="all" aria-checked="false"><span class="me">✨</span><b>Everything</b><small>Hands when you have them, nose when you don’t, voice always.</small></button>
+  </section>
+
+  <section class="live">
+    <div class="card camcard">
+      <div id="st-cam"></div>
+      <div class="enable" id="enable">
+        <div class="enable-card">
+          <div class="lens"><i></i><i></i><div class="core">📷</div></div>
+          <h2>Turn on your camera</h2>
+          <p class="sub">Tracking runs privately on this computer. Nothing is recorded or uploaded.</p>
+          <button class="btn primary big glow" id="enable-btn">Turn on camera</button>
+          <div class="state" id="enable-state" role="status"></div>
+          <div class="deny" id="deny" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card side">
+      <div id="face-panel">
+        <p class="eyebrow" id="tr-step">Face trainer</p>
+        <div class="trow"><div class="orb" id="orb"><span class="em" id="tr-em">🙂</span><i class="pct" id="orb-pct">0%</i></div>
+          <div><h2 class="tq" id="tr-title">Move your head to the ⭐</h2><p class="sub2" id="tr-hint">Your nose is the pointer. Lean and turn gently.</p></div></div>
+        <div class="say"><img src="icon.png" alt=""><span id="tr-say">Show me your face and let's find what works for you.</span></div>
+        <div class="actions"><button class="btn small" id="tr-skip">Skip →</button><button class="btn small" id="tr-restart">↺ Restart</button></div>
+        <h3 class="mh">Live signals</h3>
+        <div class="meters" id="meters"></div>
+      </div>
+      <div id="hand-panel" hidden>
+        <p class="eyebrow">Hand mode</p>
+        <h2 class="tq">Your hands are in charge.</h2>
+        <p class="sub2">Practise every gesture like a game, or fine-tune the cursor below.</p>
+        <div class="live-pose"><span id="hp-em">🖐</span><div><b id="hp-name">Show me your hand</b><small>Live match <em id="hp-acc">0%</em></small></div></div>
+        <div class="actions"><a class="btn primary" href="playground.html">🎮 Open the Playground</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card block">
+    <div class="bh"><h2>One-tap profiles</h2><p>Start from what fits, then fine-tune.</p></div>
+    <div class="profiles" id="profiles"></div>
+  </section>
+
+  <section class="card block">
+    <div class="bh"><h2>Fine-tune</h2><p>Changes apply instantly on every page.</p></div>
+    <div class="tune" id="tune"></div>
+  </section>
+
+  <section class="card block">
+    <div class="bh"><h2>Smart modes</h2><p>OmniControl AI notices what you are doing and adapts the gestures.</p></div>
+    <div class="smart">
+      <div class="sm"><span>🎬</span><b>Video</b><small>YouTube, Netflix, Vimeo and any big video: flick ✌️ to skip 10 s, hold 🤘 to play or pause, 👍 👎 for volume.</small></div>
+      <div class="sm"><span>🎤</span><b>Presenter</b><small>Slide decks built on reveal.js or slides.com: flick ✌️ for the previous or next slide.</small></div>
+      <div class="sm"><span>🙌</span><b>Messy hands</b><small>Cooking, workshops, clinics: control a page without touching a screen.</small></div>
+      <div class="sm"><span>🎙</span><b>Voice</b><small>Always on: "click Sign in", "show numbers", "scroll down". Pairs with head control for full hands-free use.</small></div>
+    </div>
+  </section>
+</main>
+
+<video id="cam" autoplay playsinline muted hidden></video>
+<button id="start" hidden></button><span id="status" hidden></span>
+<script src="tracker.js"></script>
+<script src="shared.js"></script>
+<script src="studio.js"></script>
+</body></html>

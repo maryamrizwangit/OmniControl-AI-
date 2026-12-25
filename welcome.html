@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to OmniControl AI</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="demos.css">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body data-local data-step="welcome">
+<div class="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><span>OmniControl AI</span></div>
+  <nav class="dots" id="dots" aria-label="Progress"><i></i><i></i><i></i><i></i><i></i></nav>
+  <button class="btn ghost small" id="skip">Skip tour</button>
+</header>
+
+<main>
+  <!-- 1 · welcome -->
+  <section class="step on" id="s-welcome" aria-live="polite">
+    <div class="hero">
+      <div class="mascot">
+        <div class="halo"></div>
+        <div class="orbit"><span style="--a:0deg">☝️</span><span style="--a:72deg">🤏</span><span style="--a:144deg">✌️</span><span style="--a:216deg">👍</span><span style="--a:288deg">🖐</span></div>
+        <img src="icon.png" alt="OmniControl AI mascot">
+        <span class="spark s1">✨</span><span class="spark s2">✨</span><span class="spark s3">⭐</span>
+      </div>
+      <p class="eyebrow"><span class="hi">👋</span> Hi, I'm Steady</p>
+      <h1 class="h1">Control the web<br>with <em>your hands.</em></h1>
+      <p class="sub">No mouse. No touching. Just point, pinch and wave. I'll teach you everything in about a minute.</p>
+      <div class="cta"><button class="btn primary big glow" id="go">Let's go <span aria-hidden="true">→</span></button></div>
+      <ul class="trust"><li>🔒 Video never leaves your computer</li><li>⚡ Works on every website</li><li>🎮 Learn it like a game</li></ul>
+    </div>
+  </section>
+
+  <!-- 2 · camera permission -->
+  <section class="step" id="s-camera">
+    <div class="panel card">
+      <p class="eyebrow">Step 1 of 4 · Camera</p>
+      <div class="lens"><i></i><i></i><div class="core">📷</div></div>
+      <h2>Let me see your hand</h2>
+      <p class="sub">I watch your gestures through your webcam. Your browser will ask for permission first, so you are always in control.</p>
+      <div class="privacy"><b>🔒 Private by design.</b> Everything is processed right here on this computer. Nothing is recorded, uploaded or shared.</div>
+      <button class="btn primary big" id="allow">Allow camera</button>
+      <div class="state" id="cam-state" role="status" aria-live="polite"></div>
+      <div class="deny" id="deny" hidden></div>
+    </div>
+  </section>
+
+  <!-- 3 · show me gestures -->
+  <section class="step" id="s-show">
+    <div class="show-grid">
+      <div class="show-left">
+        <div id="show-intro">
+          <p class="eyebrow">Step 2 of 4 · The moves</p>
+          <h2 class="h1 mid">Ready to see<br>the <em>magic?</em></h2>
+          <p class="sub left">A handful of tiny moves control everything. Watch them once, then it's your turn.</p>
+          <button class="btn primary big glow" id="showme">Show me gestures <span aria-hidden="true">✨</span></button>
+        </div>
+        <div id="reel" hidden>
+          <div class="demo" id="demo" aria-hidden="true"></div>
+          <div class="cap" aria-live="polite"><h3 id="rt"></h3><p id="rd"></p></div>
+          <div class="rprog" id="rprog"></div>
+          <div class="reel-actions">
+            <button class="btn small" id="rprev" aria-label="Previous gesture">←</button>
+            <button class="btn small" id="rnext" aria-label="Next gesture">→</button>
+            <button class="btn primary" id="rgo" hidden>Try it yourself · 20 seconds ⏱</button>
+            <button class="link" id="rskip">Skip to the challenge</button>
+          </div>
+        </div>
+      </div>
+      <div class="show-right" id="show-cam"></div>
+    </div>
+  </section>
+
+  <!-- 4 · 20-second challenge -->
+  <section class="step" id="s-challenge">
+    <div class="arena">
+      <div class="arena-top">
+        <div class="timer" aria-label="Time left">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" class="tr"/><circle cx="32" cy="32" r="28" class="tp" id="tring"/></svg>
+          <b id="tnum">20</b>
+        </div>
+        <div class="pips" id="pips"></div>
+      </div>
+      <div class="arena-main">
+        <div class="camwrap" id="chal-cam"></div>
+        <aside class="coach">
+          <div class="prompt card">
+            <small id="pstep">Challenge 1 of 4</small>
+            <div class="pe" id="pemoji">☝️</div>
+            <h3 id="ptitle">Point at the star</h3>
+            <p id="phint">One finger up, then touch the ⭐</p>
+            <div class="bar"><i id="pbar"></i></div>
+          </div>
+          <div class="say"><img src="icon.png" alt=""><span id="say">Show me your hand and I'll start the clock.</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · celebration -->
+  <section class="step" id="s-done">
+    <div class="hero">
+      <div class="trophy"><div class="rays"></div><img src="icon.png" alt=""><span class="crown">🏆</span></div>
+      <h1 class="h1" id="dtitle">You're a natural!</h1>
+      <p class="sub" id="dsub">You just controlled a screen with nothing but your hand.</p>
+      <div class="stats" id="dstats">
+        <div class="stat"><b id="d1">4/4</b><span>gestures</span></div>
+        <div class="stat"><b id="d2">96%</b><span>accuracy</span></div>
+        <div class="stat"><b id="d3">12s</b><span>time</span></div>
+      </div>
+      <div class="cta"><button class="btn primary big glow" id="launch">Start browsing <span aria-hidden="true">→</span></button><button class="btn big" id="toplay">Open the Playground 🎮</button></div>
+      <button class="btn small" id="tostudio">♿ Prefer head &amp; face control? Set it up</button>
+      <button class="link" id="replay">Replay the tour</button>
+    </div>
+  </section>
+</main>
+
+<video id="cam" autoplay playsinline muted hidden></video>
+<button id="start" hidden></button><span id="status" hidden></span>
+<script src="tracker.js"></script>
+<script src="shared.js"></script>
+<script src="welcome.js"></script>
+</body></html>

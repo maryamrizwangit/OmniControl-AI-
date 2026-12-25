@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OmniControl AI</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0e0922;color:#f4f1ff}
+#intro{max-width:520px;margin:10vh auto;padding:24px;text-align:center}
+.logo{width:112px;height:112px;margin:0 auto 14px;display:block;border-radius:30px;filter:drop-shadow(0 12px 28px #6b2fd066)}
+h1{font-size:34px;margin:0 0 8px}p{color:#b7aedb;line-height:1.5}
+.big{font:700 20px system-ui;padding:16px 36px;border:0;border-radius:99px;background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);color:#fff;cursor:pointer;box-shadow:0 12px 32px -8px rgba(139,92,246,.75)}
+.big:disabled{opacity:.6}
+.plan{display:inline-block;margin:6px 0 2px;padding:7px 16px;border-radius:99px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35);font-weight:700;font-size:14px;color:#e4dcff}
+.voice{margin:18px auto 0;max-width:460px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 18px}
+.voice label{font-size:13px;color:#b7aedb;display:block;margin-bottom:6px}.voice select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#1a1238;color:#fff;font:600 14px system-ui}
+#heard{font-size:18px;color:#fff;margin:10px 0 0;min-height:26px;font-weight:600}#mic{font-size:13px;margin:6px 0 0}
+.links{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.links a{color:#d2c9f1;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06)}
+.links a:hover{background:rgba(255,255,255,.14)}
+</style></head><body>
+<div id="intro"><img class="logo" src="icon.png" alt="OmniControl AI logo"><h1>OmniControl AI</h1>
+<p>Press Start and allow the camera and microphone. You are sent back to your page, and a small pill appears in its corner. Leave this tab open in the background.</p>
+<button class="big" id="start">Start</button><p id="status"></p>
+<div class="voice"><label for="lang">Voice language (pick your accent for the best accuracy)</label>
+<select id="lang"><option value="en-US">English (United States)</option><option value="en-GB">English (United Kingdom)</option><option value="en-IN">English (India)</option><option value="en-PK">English (Pakistan)</option><option value="en-AU">English (Australia)</option><option value="en-CA">English (Canada)</option><option value="en-ZA">English (South Africa)</option><option value="en-NG">English (Nigeria)</option><option value="en-PH">English (Philippines)</option><option value="en-SG">English (Singapore)</option></select>
+<div id="heard">Press Start, then just talk.</div><div id="mic"></div></div>
+<div class="links"><a href="studio.html" target="_blank">♿ Access Studio</a><a href="home.html" target="_blank">🌟 About</a><a href="playground.html" target="_blank">🎮 Gesture Playground</a><a href="welcome.html" target="_blank">✨ Replay the welcome tour</a></div></div>
+<video id="cam" autoplay playsinline muted style="display:none"></video>
+<script src="voice-nlu.js"></script>
+<script src="tracker.js"></script>
+<section style="max-width:520px;margin:16px auto;padding:0 12px;text-align:left">
+<h3>🤖 AI Agent (local Ollama)</h3>
+<input id="agentIn" aria-label="Task for the agent" placeholder="Search solar panels, then summarize the page" style="width:75%;padding:10px">
+<button id="agentGo" style="padding:10px">Run</button>
+<p>Say “agent …” or hold 🤘, then speak.</p>
+<div id="agentLog" aria-live="polite" style="white-space:pre-wrap;max-height:240px;overflow:auto"></div>
+</section>
+<script src="tracker-ui.js"></script>
+<script src="agent.js"></script>
+</body></html>
